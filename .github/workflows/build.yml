@@ -47,6 +47,9 @@ jobs:
           echo "build-tools $BT"
           "$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK" | tee apksigner.txt
           "$ANDROID_HOME/build-tools/$BT/aapt2" dump badging "$APK" | tee badging.txt | head -20
+          echo "==== permissions in the compiled manifest ===="
+          "$ANDROID_HOME/build-tools/$BT/aapt2" dump permissions "$APK" | tee permissions.txt
+          echo "==== end permissions ===="
 
       - name: Copy APK
         run: cp app/build/outputs/apk/release/app-release.apk Hello-School-1.0.apk
